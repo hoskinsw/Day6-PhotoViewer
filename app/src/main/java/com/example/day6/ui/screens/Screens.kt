@@ -33,14 +33,22 @@ import coil3.request.crossfade
 import coil3.util.CoilUtils.result
 import com.example.day6.R
 import com.example.day6.data.Photo
+import com.example.day6.data.PhotoUIState
 
 @Composable
 fun HomeScreen(
-
+    photoUIState: PhotoUIState,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    //If we are loading the photos, show a progress circle indicator
-    //Once they are loaded, show photos
-    //Have an error screen just in case
+        when (photoUIState) {
+            is PhotoUIState.Loading -> LoadingScreen(modifier = modifier.fillMaxSize())
+            is PhotoUIState.Success -> ResultScreen(
+                photos = photoUIState.photos,
+                modifier = modifier.fillMaxSize()
+            )
+            is PhotoUIState.Error -> ErrorScreen(retryAction, modifier = modifier.fillMaxSize())
+        }
 }
 
 @Composable

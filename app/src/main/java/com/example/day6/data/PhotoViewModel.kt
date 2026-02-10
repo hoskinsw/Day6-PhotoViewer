@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.day6.network.MockPhotoRepository
+import com.example.day6.network.NetworkPhotosRespository
 import com.example.day6.network.PhotosRepository
 import kotlinx.coroutines.launch
 import okio.IOException
@@ -18,7 +19,7 @@ sealed interface PhotoUIState {
 
 class PhotoViewModel: ViewModel() {
     var uiState: PhotoUIState by mutableStateOf(PhotoUIState.Loading)
-    val repository: PhotosRepository = MockPhotoRepository()
+    val repository: PhotosRepository = NetworkPhotosRespository()
 
     init {
         getPhotos()
